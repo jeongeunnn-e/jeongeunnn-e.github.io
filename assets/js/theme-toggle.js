@@ -1,7 +1,7 @@
 (function () {
   var storageKey = "preferred-theme";
   var root = document.documentElement;
-  var choices;
+  var toggle;
 
   function getSystemTheme() {
     return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -11,25 +11,24 @@
     return localStorage.getItem(storageKey) || getSystemTheme();
   }
 
-  function setTheme(theme) {
+  function applyTheme(theme) {
     root.setAttribute("data-theme", theme);
-    localStorage.setItem(storageKey, theme);
 
-    if (!choices) return;
-    choices.forEach(function (choice) {
-      var isActive = choice.dataset.themeChoice === theme;
-      choice.setAttribute("aria-pressed", String(isActive));
-    });
+    if (!toggle) return;
+    var label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    toggle.setAttribute("aria-label", label);
+    toggle.setAttribute("title", label);
   }
 
   function init() {
-    choices = document.querySelectorAll("[data-theme-choice]");
-    setTheme(getTheme());
+    toggle = document.querySelector(".theme-toggle");
+    applyTheme(getTheme());
+    if (!toggle) return;
 
-    choices.forEach(function (choice) {
-      choice.addEventListener("click", function () {
-        setTheme(choice.dataset.themeChoice);
-      });
+    toggle.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      localStorage.setItem(storageKey, next);
+      applyTheme(next);
     });
   }
 

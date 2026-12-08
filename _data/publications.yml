@@ -1,10 +1,9 @@
 main:
-  - title: "Personalizing Embodied Multimodal Large Language Model Agents over Long-term User Interactions"
-    authors: <span class="highlight"><b><u>Jeongeun Lee</u></b></span>, Chanyoung Park, Dongha Lee
-    conference_short: arXiv
-    conference: arXiv, 2026.
-    pdf: https://arxiv.org/abs/2605.26256
-    image: ./assets/img/polar.png
+  - title: "Personalizing Embodied Agents over Long-term Interactions through Instance-grounded Navigation"
+    authors: <span class="highlight"><b><u>Jeongeun Lee</u></b></span>, Ryang Heo, Chanyoung Park, Seon Joo Kim, Chan Young Park, Dongha Lee
+    conference_short: Under Review
+    conference: Under review
+    image: ./assets/img/embodied_nav.png
 
   - title: "Personalized Reward Modeling for Text-to-Image Generation"
     authors: <span class="highlight"><b><u>Jeongeun Lee</u></b></span>, Ryang Heo, Dongha Lee

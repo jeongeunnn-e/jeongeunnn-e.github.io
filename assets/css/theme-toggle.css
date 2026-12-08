@@ -100,47 +100,40 @@
   border-color: #fff;
 }
 
-.theme-switcher {
-  display: inline-flex;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.theme-choice {
+.theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  z-index: 10;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 54px;
-  height: 28px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
   border: 0;
+  border-radius: 50%;
   background: transparent;
   color: inherit;
   cursor: pointer;
-  font: inherit;
-  font-size: 12px;
+  font-size: 20px;
   line-height: 1;
-  padding: 0 12px;
+  transition: background-color 0.2s ease;
 }
 
-.theme-choice + .theme-choice {
-  border-left: 1px solid currentColor;
+.theme-toggle:hover {
+  background-color: rgba(127, 127, 127, 0.15);
 }
 
-.theme-choice:hover {
-  opacity: 0.75;
+.theme-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 
-.theme-choice[aria-pressed="true"] {
-  background: currentColor;
-}
-
-.theme-choice[aria-pressed="true"] span {
-  color: #fff;
-}
-
-:root[data-theme="dark"] .theme-choice[aria-pressed="true"] span {
-  color: #20212b;
+/* Light mode shows the moon (click -> dark); dark mode shows the sun (click -> light). */
+:root[data-theme="light"] .theme-icon-sun,
+:root[data-theme="dark"] .theme-icon-moon {
+  display: none;
 }
 
 .news-icon {
